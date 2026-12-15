@@ -1,5 +1,8 @@
 import './Sign_Up.css';
 const Sign_Up = () => {
+    const register = async (e) => {
+        e.preventDefault();
+    };
   return (
     <div>
       
