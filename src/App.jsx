@@ -5,6 +5,7 @@ import Navbar from './Components/Navbar/Navbar'
 import Sign_Up from './Components/Sign_Up/Sign_Up'
 import Login from './Components/Login/Login'
 import InstantConsultation from './InstantConsultationBooking/InstantConsultation'
+import DoctorCard from './Components/DoctorCard/DoctorCard'
 function App() {
   return (
     <div className="App">
