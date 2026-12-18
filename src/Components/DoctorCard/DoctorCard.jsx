@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 import 'reactjs-popup/dist/index.css';
 import './DoctorCard.css';
+import AppointMentForm from '../AppointmentForm/AppointmentForm'
 /*import AppointmentFormIC from '../AppointmentFormIC/AppointmentFormIC'*/
 import { v4 as uuidv4 } from 'uuid';
 
@@ -58,4 +59,4 @@ const DoctorCardIC = ({ name, speciality, experience, ratings, profilePic }) => 
   );
 };
 
-export default DoctorCardIC;
+export default DoctorCard;
