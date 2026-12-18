@@ -7,17 +7,16 @@ const initSpeciality = [
     'Dentist', 'Gynecologist/obstetrician', 'General Physician', 'Dermatologist', 'Ear-nose-throat (ent) Specialist', 'Homeopath', 'Ayurveda'
 ]
 
-const FindDoctorSearchIC = () => {
+const FindDoctorSearch = ({ onSearch }) => {
     const [doctorResultHidden, setDoctorResultHidden] = useState(true);
     const [searchDoctor, setSearchDoctor] = useState('');
     const [specialities, setSpecialities] = useState(initSpeciality);
-    const navigate = useNavigate();
     const handleDoctorSelect = (speciality) => {
         setSearchDoctor(speciality);
         setDoctorResultHidden(true);
-        navigate(`/instant-consultation?speciality=${speciality}`);
-        window.location.reload();
-    }
+        onSearch(speciality);
+      };
+    
     return (
         <div className='finddoctor'>
             <center>
@@ -46,4 +45,4 @@ const FindDoctorSearchIC = () => {
     )
 }
 
-export default FindDoctorSearchIC
+export default FindDoctorSearch
