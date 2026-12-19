@@ -25,7 +25,11 @@ const BookingConsultation = () => {
             setDoctors(data);
         })
         .catch(err => console.log(err));
+        
     }
+    useEffect(() => {
+        getDoctorsDetails();
+        }, []);
     const handleSearch = (searchText) => {
 
         if (searchText === '') {
@@ -42,7 +46,6 @@ const BookingConsultation = () => {
                 
             setFilteredDoctors(filtered);
             setIsSearched(true);
-            window.location.reload()
         }
     };
   

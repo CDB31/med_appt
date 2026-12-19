@@ -5,7 +5,7 @@ const AppointmentForm = ({ doctorName, doctorSpeciality, onSubmit }) => {
     const [phoneNumber, setPhoneNumber] = useState('');
     const [date, setDate] = useState('');
     const [time, setTime] = useState('');
-    };
+
   
     const handleFormSubmit = (e) => {
       e.preventDefault();
@@ -18,6 +18,9 @@ const AppointmentForm = ({ doctorName, doctorSpeciality, onSubmit }) => {
   
     return (
       <form onSubmit={handleFormSubmit} className="appointment-form">
+        <h2>Book an appointment</h2>
+<p>Doctor: {doctorName}</p>
+<p>Specialty: {doctorSpeciality}</p>
         <div className="form-group">
           <label htmlFor="name">Name:</label>
           <input
@@ -48,9 +51,9 @@ const AppointmentForm = ({ doctorName, doctorSpeciality, onSubmit }) => {
             required />
     </div>
     <div className="form-group">
+        <label htmlFor='appointment-time'>Time</label>
         <input 
             id="appointment-time" 
-            htmlFor='appointment-time'
             name="time" 
             type="time" 
             value={time}
@@ -60,6 +63,6 @@ const AppointmentForm = ({ doctorName, doctorSpeciality, onSubmit }) => {
         <button type="submit">Book Now</button>
       </form>
     );
-
+    };
 
 export default AppointmentForm
