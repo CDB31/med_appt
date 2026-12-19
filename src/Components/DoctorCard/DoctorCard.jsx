@@ -6,8 +6,7 @@ import AppointmentForm from '../AppointmentForm/AppointmentForm';
 import { v4 as uuidv4 } from 'uuid';
 
 
-const DoctorCard = ({ name, speciality, experience, ratings, profilePic }) => {
-  const [showModal, setShowModal] = useState(false);
+const DoctorCard = ({ name, speciality, experience, ratings, profilePic, onBooked, onCancelled }) => {  const [showModal, setShowModal] = useState(false);
   const [appointments, setAppointments] = useState([]);
 
   const handleBooking = () => {
@@ -17,6 +16,7 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic }) => {
   const handleCancel = (appointmentId) => {
     const updatedAppointments = appointments.filter((appointment) => appointment.id !== appointmentId);
     setAppointments(updatedAppointments);
+    onCancelled();
   };
 
   const handleFormSubmit = (appointmentData) => {
@@ -24,9 +24,9 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic }) => {
       id: uuidv4(),
       ...appointmentData,
     };
+    onBooked({ ...newAppointment, doctorName: name });
     const updatedAppointments = [...appointments, newAppointment];
     setAppointments(updatedAppointments);
-    setShowModal(false);
   };
 
   return (

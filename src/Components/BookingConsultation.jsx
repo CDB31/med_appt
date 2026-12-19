@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import DoctorCard from "./DoctorCard/DoctorCard";
 import FindDoctorSearch from "./FindDoctorSearch/FindDoctorSearch";
-const BookingConsultation = () => {
-    const [searchParams] = useSearchParams();
+const BookingConsultation = ({ onBooked, onCancelled }) => {    const [searchParams] = useSearchParams();
     const [doctors, setDoctors] = useState([]);
     const [filteredDoctors, setFilteredDoctors] = useState([]);
     const [isSearched, setIsSearched] = useState(false);
@@ -58,11 +57,14 @@ const BookingConsultation = () => {
                 <center>
                     <h2>{filteredDoctors.length} doctors are available {searchParams.get('location')}</h2>
                     <h3>Book appointments with minimum wait-time & verified doctor details</h3>
-                    {filteredDoctors.length > 0 ? (
-                    filteredDoctors.map(doctor => <DoctorCard className="doctorcard" {...doctor} key={doctor.name} />)
-                    ) : (
-                    <p>No doctors found.</p>
-                    )}
+                    {filteredDoctors.map((doctor) => (
+  <DoctorCard
+    {...doctor}
+    key={doctor.name}
+    onBooked={onBooked}
+    onCancelled={onCancelled}
+  />
+))}
                 </center>
                 ) : (
                 ''
