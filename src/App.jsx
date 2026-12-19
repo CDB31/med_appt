@@ -8,6 +8,7 @@ import Login from './Components/Login/Login'
 import BookingConsultation from './Components/BookingConsultation';
 import Notification from './Components/Notification/Notification';
 import ReviewForm from './Components/ReviewForm/ReviewForm';
+import ProfileCard from './Components/ProfileCard/ProfileCard';
 function App() {
     const [appointment, setAppointment] = useState(null);
     return (
@@ -20,6 +21,7 @@ function App() {
           <Route path='/Login' element={<Login/>}/>
           <Route path='/ReviewForm' element={<ReviewForm />}/>
           <Route path='/BookingConsultation' element={<BookingConsultation onBooked={setAppointment} onCancelled={() => setAppointment(null)}/>} />
+         <Route path='/ProfileCard' element={<ProfileCard />}/>
         </Routes>
         </Notification>
       </BrowserRouter>

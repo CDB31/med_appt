@@ -71,6 +71,17 @@ const Navbar = () => {
         </li>
         {isLoggedIn?(
           <>
+          <li className="link">
+  <button type="button" onClick={handleDropdown}>
+    {username}
+  </button>
+
+  {showDropdown && (
+    <div className="dropdown-menu">
+      <Link to="/ProfileCard">Profile</Link>
+    </div>
+  )}
+</li>
             <li className="link">
               <button className="btn2" onClick={handleLogout}>
                 Logout

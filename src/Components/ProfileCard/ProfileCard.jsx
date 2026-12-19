@@ -96,16 +96,16 @@ try {
 }
 };
 
-// Render the profile form with different sections based on edit mode 
 return ( 
 <div className="profile-container"> 
-{editMode ? ( <form onSubmit={handleSubmit}>
+{editMode ? ( 
+<form onSubmit={handleSubmit}>
  <label> Email 
     <input 
     type="email" 
     name="email" 
-    value={userDetails.email} 
-    disabled // Disable the email field 
+    value={userDetails.email ?? ""} 
+    disabled  
 /> </label> 
 <label> Name: 
     <input 
