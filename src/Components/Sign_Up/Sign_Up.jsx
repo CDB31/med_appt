@@ -75,11 +75,10 @@ const Sign_Up = () => {
        </div>
        <div className="form-group">
            <label htmlFor="password">Password</label>
-           <input value={password} onChange={(e) => setPassword(e.target.value)} name="password" id="password" className="form-control" placeholder="Enter your password" aria-describedby="helpId" />
+           <input value={password} onChange={(e) => setPassword(e.target.value)} name="password" id="password" type='password' className="form-control" placeholder="Enter your password" aria-describedby="helpId" />
 
        </div>
-
-                        {/* Apply similar logic for other form elements like name, phone, and password to capture user information */}
+<button type="submit" className="btn1">Sign Up</button>
                     </form>
                 </div>
             </div>
