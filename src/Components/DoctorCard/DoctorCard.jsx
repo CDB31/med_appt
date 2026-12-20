@@ -18,17 +18,18 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic, onBooke
   
   setAppointments(updatedAppointments);
   
-  if (updatedAppointments.length === 0) {
-    localStorage.removeItem('appointments');
-  } else {
-    localStorage.setItem('appointments', JSON.stringify(updatedAppointments));
-  }
+
   
   onCancelled();
   const handleCancel = (appointmentId) => {
     const updatedAppointments = appointments.filter((appointment) => appointment.id !== appointmentId);
     setAppointments(updatedAppointments);
     onCancelled();
+      if (updatedAppointments.length === 0) {
+    localStorage.removeItem('appointments');
+  } else {
+    localStorage.setItem('appointments', JSON.stringify(updatedAppointments));
+  }
   };
 
   const handleFormSubmit = (appointmentData) => {
