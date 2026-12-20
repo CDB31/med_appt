@@ -12,7 +12,19 @@ const DoctorCard = ({ name, speciality, experience, ratings, profilePic, onBooke
   const handleBooking = () => {
     setShowModal(true);
   };
-
+  const updatedAppointments = appointments.filter(
+    (appointment) => appointment.id !== appointmentId
+  );
+  
+  setAppointments(updatedAppointments);
+  
+  if (updatedAppointments.length === 0) {
+    localStorage.removeItem('appointments');
+  } else {
+    localStorage.setItem('appointments', JSON.stringify(updatedAppointments));
+  }
+  
+  onCancelled();
   const handleCancel = (appointmentId) => {
     const updatedAppointments = appointments.filter((appointment) => appointment.id !== appointmentId);
     setAppointments(updatedAppointments);
